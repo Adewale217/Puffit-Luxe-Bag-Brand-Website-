@@ -1,0 +1,63 @@
+[
+  {
+    "name": "Browse and filter the bag collection",
+    "sanity": true,
+    "viewport": "desktop",
+    "covers": [
+      "product collection display",
+      "category filtering",
+      "product search"
+    ],
+    "description": "Verifies shoppers can browse the collection and narrow it by category and search term.",
+    "steps": ["Open the collection", "Choose Tote Bags", "Search for Everyday"],
+    "expected": "Matching tote bag products remain visible and the result count updates."
+  },
+  {
+    "name": "Add products and manage shopping bag quantities",
+    "viewport": "desktop",
+    "covers": [
+      "add to bag",
+      "cart drawer",
+      "quantity updates",
+      "subtotal calculation",
+      "remove cart item"
+    ],
+    "description": "Verifies products can be added, quantities changed and items removed from the shopping bag.",
+    "steps": [
+      "Add The Everyday Puffer",
+      "Open the shopping bag",
+      "Increase its quantity",
+      "Remove the product"
+    ],
+    "expected": "The bag count and subtotal update correctly and the removed item disappears."
+  },
+  {
+    "name": "Use mobile navigation, arrivals slider and About panel",
+    "viewport": "mobile",
+    "covers": [
+      "responsive mobile navigation",
+      "four-slide new arrivals carousel",
+      "about panel"
+    ],
+    "description": "Verifies key navigation and editorial interactions work on a mobile viewport.",
+    "steps": [
+      "Open the mobile menu",
+      "Choose All Bags from the Bags dropdown",
+      "Advance the New Arrivals slider twice",
+      "Open About"
+    ],
+    "expected": "The collection is reached, the featured arrival changes and the About panel opens without horizontal overflow."
+  },
+  {
+    "name": "Show and clear empty search results",
+    "viewport": "mobile",
+    "covers": ["empty search results", "search clear action"],
+    "description": "Verifies an unmatched query shows a helpful empty state and clearing the query restores products.",
+    "steps": [
+      "Open search",
+      "Enter zz-no-such-bag-zz",
+      "Clear the search query"
+    ],
+    "expected": "A no-results message appears, then the collection returns when the query is cleared."
+  }
+]
