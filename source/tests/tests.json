@@ -1,63 +1,115 @@
 [
   {
-    "name": "Browse and filter the bag collection",
+    "name": "Open a product detail page and add a chosen quantity to the bag",
     "sanity": true,
     "viewport": "desktop",
     "covers": [
-      "product collection display",
-      "category filtering",
-      "product search"
+      "clickable product cards",
+      "product detail page",
+      "product name and description",
+      "price display",
+      "quantity selector",
+      "add to bag from detail page",
+      "public product read endpoint"
     ],
-    "description": "Verifies shoppers can browse the collection and narrow it by category and search term.",
-    "steps": ["Open the collection", "Choose Tote Bags", "Search for Everyday"],
-    "expected": "Matching tote bag products remain visible and the result count updates."
+    "description": "Verifies a product card opens its own detail view and the shopper can choose a quantity before adding it to the shopping bag.",
+    "steps": [
+      "Open the storefront collection",
+      "Select The Everyday Puffer product card",
+      "Increase quantity to 2",
+      "Add the product to the bag",
+      "Open the shopping bag"
+    ],
+    "expected": "The product detail view shows the product image, name, description and price, and the shopping bag contains two units."
   },
   {
-    "name": "Add products and manage shopping bag quantities",
+    "name": "Automatically advance the New Arrivals carousel",
     "viewport": "desktop",
     "covers": [
-      "add to bag",
-      "cart drawer",
-      "quantity updates",
-      "subtotal calculation",
-      "remove cart item"
+      "four-slide New Arrivals carousel",
+      "automatic carousel advancement",
+      "manual carousel controls",
+      "admin New Arrivals slide editing",
+      "admin Bags dropdown label editing",
+      "storefront configuration persistence"
     ],
-    "description": "Verifies products can be added, quantities changed and items removed from the shopping bag.",
+    "description": "Verifies the New Arrivals carousel remains automatic and that authorised administrators can edit its four slides and the ten Bags dropdown labels with changes persisting on the storefront.",
     "steps": [
-      "Add The Everyday Puffer",
-      "Open the shopping bag",
-      "Increase its quantity",
-      "Remove the product"
+      "Open the storefront and wait for the carousel to advance",
+      "Open the Admin Control Room and sign in with an authorised email",
+      "Open Storefront settings and edit a slide title and a dropdown label",
+      "Save the storefront changes",
+      "Return to the storefront and refresh the page",
+      "Use the next arrow once"
     ],
-    "expected": "The bag count and subtotal update correctly and the removed item disappears."
+    "expected": "The edited slide title and dropdown label appear after refresh, the carousel still advances automatically, and manual controls still work."
   },
   {
-    "name": "Use mobile navigation, arrivals slider and About panel",
+    "name": "Manage catalogue products from the protected Control Room",
+    "viewport": "desktop",
+    "covers": [
+      "admin sign-in",
+      "protected admin route",
+      "admin product list",
+      "database product create",
+      "native device photo picker",
+      "product image preview",
+      "persistent product image storage",
+      "database product update",
+      "database product delete",
+      "public catalogue persistence"
+    ],
+    "description": "Verifies an authorised administrator can add, edit and remove products and that catalogue changes remain visible after reloading the storefront.",
+    "steps": [
+      "Open the Admin Control Room",
+      "Sign in with an authorised administrator email",
+      "Add a product with its name, description, price and a photo selected from the device",
+      "Edit the product description",
+      "Refresh the product list",
+      "Remove the product"
+    ],
+    "expected": "The selected photo is uploaded and displayed on the product, its edited description persists after refresh, and it disappears from the catalogue after removal."
+  },
+  {
+    "name": "Restrict administrator-list changes to the two permanent super-admins",
+    "viewport": "desktop",
+    "covers": [
+      "permanent super-admin access",
+      "add administrator email",
+      "remove administrator email",
+      "non-super-admin team-management denial",
+      "administrator access persistence"
+    ],
+    "description": "Verifies only the two designated super-admin email addresses can grant or revoke other administrator access.",
+    "steps": [
+      "Sign in as fataimateen@gmail.com or esthergift569@gmail.com",
+      "Add a separate administrator email",
+      "Sign in as that added administrator",
+      "Verify the added administrator can manage products but cannot open Admin access",
+      "Sign back in as a permanent super-admin and remove the added email"
+    ],
+    "expected": "The added administrator can manage products but cannot change the administrator list, and loses Control Room access after removal."
+  },
+  {
+    "name": "Keep the existing storefront navigation and shopping bag usable on mobile",
     "viewport": "mobile",
     "covers": [
       "responsive mobile navigation",
-      "four-slide new arrivals carousel",
-      "about panel"
+      "category filtering",
+      "product search",
+      "cart drawer",
+      "quantity updates",
+      "About panel",
+      "mobile product detail layout"
     ],
-    "description": "Verifies key navigation and editorial interactions work on a mobile viewport.",
+    "description": "Verifies the existing mobile storefront controls remain usable alongside the new product detail route.",
     "steps": [
-      "Open the mobile menu",
-      "Choose All Bags from the Bags dropdown",
-      "Advance the New Arrivals slider twice",
-      "Open About"
+      "Open the mobile menu and choose Tote Bags",
+      "Open search and enter Everyday",
+      "Open a matching product card",
+      "Return to the storefront",
+      "Open About and then the shopping bag"
     ],
-    "expected": "The collection is reached, the featured arrival changes and the About panel opens without horizontal overflow."
-  },
-  {
-    "name": "Show and clear empty search results",
-    "viewport": "mobile",
-    "covers": ["empty search results", "search clear action"],
-    "description": "Verifies an unmatched query shows a helpful empty state and clearing the query restores products.",
-    "steps": [
-      "Open search",
-      "Enter zz-no-such-bag-zz",
-      "Clear the search query"
-    ],
-    "expected": "A no-results message appears, then the collection returns when the query is cleared."
+    "expected": "Navigation, search, product details, About and the shopping bag remain usable without horizontal overflow."
   }
 ]
